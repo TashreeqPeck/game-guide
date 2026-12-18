@@ -62,7 +62,7 @@
 	{/if}
 
 	<div>
-		<h2 class="text-lg font-semibold text-white">Reference</h2>
+		<h2 class="text-lg font-semibold text-white">Details</h2>
 		<div class="mt-3">
 			<SectionTree sections={data.sectionTree} />
 		</div>
