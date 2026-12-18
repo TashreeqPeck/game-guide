@@ -111,7 +111,7 @@
 												✓
 											</button>
 											<div class="min-w-0 flex-1">
-												<p class={item.checked ? 'text-zinc-500 line-through' : 'text-zinc-100'}>{item.text}</p>
+												<p class={item.checked ? 'text-zinc-500 line-through' : 'text-zinc-100'}>{@html item.textHtml}</p>
 												{#if item.notesHtml}
 													<div class="prose-guide mt-1 text-sm">{@html item.notesHtml}</div>
 												{/if}

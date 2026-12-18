@@ -9,12 +9,13 @@ import {
 	getPlaythroughForUser,
 	listSectionsForGuide
 } from '$lib/server/guides/queries';
-import { renderMarkdown } from '$lib/server/markdown';
+import { renderInlineMarkdown, renderMarkdown } from '$lib/server/markdown';
 import { getCompletionForPlaythrough, setItemChecked } from '$lib/server/progress/service';
 
 type ChecklistItem = {
 	id: string;
 	text: string;
+	textHtml: string;
 	notesHtml: string;
 	tags: string[];
 	checked: boolean;
@@ -101,6 +102,7 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 			const checklistItem: ChecklistItem = {
 				id: item.id,
 				text: item.text,
+				textHtml: renderInlineMarkdown(item.text),
 				notesHtml: renderMarkdown(item.notesMd),
 				tags: parseTags(item.tags),
 				checked: checkedByItem.get(item.id) === true
