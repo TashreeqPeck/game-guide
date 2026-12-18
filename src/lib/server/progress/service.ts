@@ -140,3 +140,11 @@ export function createPlaythrough(userId: string, guideId: string, name: string)
 		.run();
 	return id;
 }
+export function renamePlaythrough(userId: string, playthroughId: string, name: string): boolean {
+	const result = getDb()
+		.update(playthroughs)
+		.set({ name })
+		.where(and(eq(playthroughs.id, playthroughId), eq(playthroughs.userId, userId)))
+		.run();
+	return result.changes > 0;
+}

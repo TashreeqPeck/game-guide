@@ -53,6 +53,24 @@ export function listPlaythroughsForGuide(userId: string, guideId: string) {
 		.all();
 }
 
+export function deleteGuideForUser(userId: string, guideId: string): boolean {
+	return (
+		getDb()
+			.delete(guides)
+			.where(and(eq(guides.ownerUserId, userId), eq(guides.id, guideId)))
+			.run().changes > 0
+	);
+}
+
+export function deletePlaythroughForUser(userId: string, playthroughId: string): boolean {
+	return (
+		getDb()
+			.delete(playthroughs)
+			.where(and(eq(playthroughs.userId, userId), eq(playthroughs.id, playthroughId)))
+			.run().changes > 0
+	);
+}
+
 export function getPlaythroughForUser(userId: string, playthroughId: string) {
 	return getDb()
 		.select()
