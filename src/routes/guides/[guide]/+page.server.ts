@@ -31,6 +31,13 @@ function buildSectionTree(
 		}));
 }
 
+function flattenReference(nodes: SectionNode[]): SectionNode[] {
+	return nodes.flatMap((node) => [
+		...(node.bodyHtml ? [{ ...node, children: [] }] : []),
+		...flattenReference(node.children)
+	]);
+}
+
 export const load: PageServerLoad = async ({ params, locals }) => {
 	const userId = locals.user?.id ?? '';
 	const guide = getGuideForUser(userId, params.guide);
@@ -42,7 +49,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	const playthroughs = listPlaythroughsForGuide(userId, guide.id);
 	return {
 		guide,
-		sectionTree: buildSectionTree(sections, null),
+		sectionTree: flattenReference(buildSectionTree(sections, null)),
 		itemCount: items.length,
 		playthroughs
 	};
