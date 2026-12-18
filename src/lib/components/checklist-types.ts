@@ -1,6 +1,7 @@
 export type ChecklistItem = {
 	id: string;
 	text: string;
+	textHtml: string;
 	notesHtml: string;
 	tags: string[];
 	checked: boolean;
